@@ -2,7 +2,38 @@
 
 Date: 2026-09-11. Grounded in live search-result scans (sources at the bottom).
 
-## Search Console priorities from October 16 2026
+## Search Console priorities from December 2 2026
+
+The [December 2 review](search-console-2026-12-02.md) records all 111 disclosed
+queries for November 3–30, compared live with October 6–November 2. Both
+windows contain 28 complete, nonoverlapping days. Property impressions rose
+from 900 to 1,882 (+109.1%), while clicks fell from 13 to 9 and displayed CTR
+fell from 1.4% to 0.5%. Current disclosed rows contain 454 impressions and one
+click; omitted queries prevent attributing the remaining eight clicks.
+
+The next editorial order is **authorized_keys, mobile SSH diagnosis and
+refresh, then configuration examples**. `ssh authorized_keys` improved from
+19 impressions at position 32.3 to 56 at 12.2. Path variants now rank near
+9.5–9.7 with 19 combined impressions. Prioritize direct answers for server-side
+file location, setup, permissions, comments and the observed restart/reload
+questions in the existing hardening guide, with verified technical guidance.
+
+Mobile intent remains relevant, but `ssh from ipad` now averages 42.1 versus
+10.8 and `ssh on ipad` 55.0 versus 11.0 on small samples. Check landing pages,
+indexing/canonical state and device/country mix before changing titles. Then
+clarify the existing guide's native-app/browser options and key setup. Keep
+config examples third: broad `ssh config` has 32 impressions at position 91.1.
+Watch `receive packet type 51 ssh` (11 impressions, 62.3) for an improvement
+to existing troubleshooting coverage. Agent/multiplexer terms remain small;
+preserve PocketShell human-access and Hub orchestration ownership boundaries.
+
+Exclude the unrelated `ipgfhome ash console table` query from SSH priorities:
+its 59 impressions at position 3.1 map to the mobile guide, but do not indicate
+SSH demand. Do not turn ambiguous or one-impression terms into separate posts.
+No public articles changed during this collection. Earlier dated snapshots
+remain historical; use the live equal-period comparison above for this review.
+
+### Historical October 16 priorities
 
 The [October 16 review](search-console-2026-10-16.md) records all 99 disclosed
 queries for the requested September 17–October 14 window: 740 property
