@@ -4,6 +4,7 @@
   const preferenceKey = 'pocketshell-analytics-consent';
   let enabled = false;
   let preference;
+  let returnFocus;
   try { preference = localStorage.getItem(preferenceKey); } catch {}
 
   const banner = document.createElement('section');
@@ -47,7 +48,9 @@
     preference = choice.dataset.choice;
     try { localStorage.setItem(preferenceKey, preference); } catch {}
     banner.hidden = true;
-    document.querySelector('[data-analytics-settings]')?.focus();
+    // Only return focus when the reader explicitly opened preferences.
+    returnFocus?.focus({ preventScroll: true });
+    returnFocus = undefined;
     if (preference === 'granted') startAnalytics();
     else if (enabled || previous === 'granted') {
       window['ga-disable-' + measurementId] = true;
@@ -62,9 +65,10 @@
       location.reload();
     }
   });
-  document.querySelector('[data-analytics-settings]')?.addEventListener('click', () => {
+  document.querySelector('[data-analytics-settings]')?.addEventListener('click', event => {
+    returnFocus = event.currentTarget;
     banner.hidden = false;
-    banner.querySelector('button').focus();
+    banner.querySelector('button').focus({ preventScroll: true });
   });
   if (preference === 'granted') startAnalytics();
 })();
