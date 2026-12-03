@@ -5,7 +5,7 @@ slug: ssh-config-file
 date: 2026-09-11
 reading_minutes: 5
 cover: /images/blog/ssh-config-file.webp
-description: "How to use the ~/.ssh/config file: host aliases, per-host keys, wildcards, ProxyJump, connection reuse and includes, with examples and debugging tips."
+description: "Where to put ~/.ssh/config and what to put in it. Examples for host aliases, SSH keys and a jump host."
 keywords: [ssh config file, ~/.ssh/config, ssh config example, ssh proxyjump, ssh controlmaster]
 ---
 

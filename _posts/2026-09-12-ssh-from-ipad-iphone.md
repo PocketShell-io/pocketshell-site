@@ -5,7 +5,7 @@ slug: ssh-from-ipad-iphone
 date: 2026-09-12
 reading_minutes: 5
 cover: /images/blog/ssh-from-ipad-iphone.webp
-description: "SSH from an iPad or iPhone: choose a client, set up keys, handle mobile networks with mosh, and use a browser terminal when you cannot install apps."
+description: "How to connect over SSH on an iPad or iPhone, add the device's key and return to a tmux session."
 keywords: [ssh from ipad, ssh client for ipad, ssh from iphone, ssh iphone, mosh ios, best ssh client ipad]
 ---
 
