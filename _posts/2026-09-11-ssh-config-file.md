@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "The SSH config file: ~/.ssh/config with examples"
+title: "SSH Config File Examples for OpenSSH"
 slug: ssh-config-file
 date: 2026-09-11
 reading_minutes: 5

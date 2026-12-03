@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "SSH from an iPad or iPhone: what actually works"
+title: "How to SSH From an iPad or iPhone"
 slug: ssh-from-ipad-iphone
 date: 2026-09-12
 reading_minutes: 5

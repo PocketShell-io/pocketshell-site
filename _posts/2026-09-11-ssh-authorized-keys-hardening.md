@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "SSH Keys and authorized_keys: Setup and Hardening"
+title: "SSH authorized_keys: Location, Format, and Permissions"
 slug: ssh-authorized-keys-hardening
 date: 2026-09-11
 reading_minutes: 5
 cover: /images/blog/ssh-authorized-keys-hardening.webp
-description: "Generate ed25519 keys with ssh-keygen, install them with ssh-copy-id, then harden the server: disable passwords and restrict each key's scope."
+description: "Where does authorized_keys go? How to add a key, label it in the file and test a second SSH login."
 keywords: [ssh authorized_keys, ssh-keygen ed25519, ssh-copy-id, disable ssh password authentication]
 ---
 
