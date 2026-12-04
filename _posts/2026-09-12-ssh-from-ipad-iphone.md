@@ -157,3 +157,4 @@ These three pick up where this one stops:
 - [tmux sessions that survive SSH disconnects](/blog/tmux-persistent-ssh-sessions/)
 - [The `~/.ssh/config` file: aliases, ProxyJump, and multiplexing](/blog/ssh-config-file/)
 - [Run AI agents on a remote machine over SSH](/blog/ssh-ai-agents-remote-machines/)
+- [Set up SSH on an Android phone](/blog/ssh-from-android/)

@@ -46,8 +46,9 @@ there.
 
 Plain SSH from a phone works, and the [iPad and iPhone client
 guide](/blog/ssh-from-ipad-iphone/) covers picking a client and setting up
-keys. On Android, Termius is the same polished client, and Termux gives you a
-full terminal under the app. A couple more habits make it fast enough for one
+keys. For the Android setup, see
+[how to SSH from an Android phone](/blog/ssh-from-android/). Termius also runs
+on Android, and Termux gives you a full terminal under the app. A couple more habits make it fast enough for one
 thumb.
 
 Anything you type more than twice becomes an alias or a Makefile target on

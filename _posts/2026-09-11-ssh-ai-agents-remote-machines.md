@@ -60,6 +60,8 @@ rules if it genuinely needs them. An explicit allowlist of commands is far bette
 than blanket `ALL=(ALL) NOPASSWD:ALL`. If the agent does something destructive,
 it's confined to its own home, and your machine's real config stays out of reach.
 
+If SSH returns a public-key error for the new account, [check which key the client offered](/blog/ssh-permission-denied-publickey/) before continuing.
+
 ## 3. Install the agent on the remote box
 
 Agents are ordinary CLIs, so on the server:

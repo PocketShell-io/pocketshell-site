@@ -187,6 +187,8 @@ Start here when a config misbehaves:
   but misspelled keywords are silently ignored, which is another reason `ssh -G`
   should be your first stop.
 
+If the server rejects your key, see [SSH public-key troubleshooting](/blog/ssh-permission-denied-publickey/).
+
 ## The same config on every machine
 
 An alias you rely on is only useful where the file exists, and the config doesn't

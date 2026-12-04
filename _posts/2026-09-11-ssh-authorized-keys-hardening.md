@@ -151,6 +151,8 @@ These five checks find the cause most of the time:
 5. SELinux on RHEL-family after manual file creation:
    `restorecon -Rv ~/.ssh`.
 
+For a worked example, see [how to diagnose an SSH public-key failure](/blog/ssh-permission-denied-publickey/) by comparing the key in the client trace with the key on the server.
+
 ## Keys across many devices
 
 One key per device multiplies management overhead, which is why the per-device
