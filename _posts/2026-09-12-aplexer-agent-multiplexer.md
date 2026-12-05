@@ -18,14 +18,12 @@ tmux is a generic terminal grid and none of those panes know what's running
 inside them.
 
 [aplexer](https://github.com/PocketShell-io/aplexer) is a multiplexer built
-around a different idea. An AI agent is a first-class thing to run, address,
-and talk to. It keeps the part tmux is good at, sessions that survive
-disconnects, and adds the layer tmux never had. Each session knows which
-agent runs inside it, in which directory, and under which tag.
+for coding agents. Your sessions keep running when SSH disconnects. When
+you reconnect, `a list` shows each session's working directory, tag and agent.
 
-## tmux was built for terminals, not agents
+## Running Agents in tmux
 
-These gaps bite as soon as your panes hold agents instead of shells:
+With several agents running in tmux, you have to keep track of their panes yourself.
 
 - A tmux pane has the nickname you typed, nothing more. `window3` could be a
   shell, a log tail, or a mid-refactor Codex run, and nothing tells you
@@ -179,8 +177,10 @@ walks through the whole flow.
 
 ## To learn more
 
-These three pick up where this one stops:
+Try the install and browse the comparisons on the [aplexer page](/aplexer/). For the story behind the project, see [Why I Stopped Using tmux and Built aplexer](https://aishippingblog.com/p/aplexer-why-i-stopped-using-tmux) on AI Shipping Blog.
+
+More PocketShell guides:
 
 - [Configuring a remote machine over SSH with AI agents](/blog/ssh-ai-agents-remote-machines/)
 - [How to run multiple AI coding agents in parallel](/blog/multiple-ai-coding-agents/)
-- [Stop losing work when SSH drops: tmux sessions that survive anything](/blog/tmux-persistent-ssh-sessions/)
+- [Keep tmux sessions running after an SSH disconnect](/blog/tmux-persistent-ssh-sessions/)

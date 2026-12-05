@@ -10,10 +10,8 @@ description: "Run Claude Code or Codex CLI on a remote server over SSH, with key
 keywords: [ssh, claude code remote server, codex cli headless, ai agent ssh, configure remote server]
 ---
 
-AI coding agents are at their best on a box that isn't your laptop. Think a cheap VPS for staging, a beefy build server, or a Raspberry Pi on your desk. The agent gets a real shell on that machine, and you get your CPU
-back. Everything you take for granted locally has to be set up deliberately
-over SSH. Nothing is there by default: the dotfiles, the logged-in
-browser, the terminal that survives a Wi-Fi blip.
+If a coding agent takes up too much CPU on your laptop, move it to a remote machine. Think a cheap VPS for staging, a beefy build server, or a Raspberry Pi on your desk. The agent gets a real shell on that machine, and you get your CPU
+back. Copy your dotfiles to the remote machine and sign in there. Then set up a terminal session that stays open when Wi-Fi drops.
 
 I wrote down the setup I wish I'd had on day one. It works the same for Claude
 Code, Codex CLI, Gemini CLI, or any other terminal-based agent.
@@ -62,7 +60,7 @@ it's confined to its own home, and your machine's real config stays out of reach
 
 If SSH returns a public-key error for the new account, [check which key the client offered](/blog/ssh-permission-denied-publickey/) before continuing.
 
-## 3. Install the agent on the remote box
+## 3. Install the agent on the remote machine
 
 Agents are ordinary CLIs, so on the server:
 
@@ -90,7 +88,7 @@ export ANTHROPIC_AUTH_TOKEN=<the token>
 claude
 ```
 
-Put the export in the agent user's `~/.bashrc` so it survives relogins. If you'd
+Put the export in the agent user's `~/.bashrc` so Bash loads it when you log in again. If you'd
 rather reuse an interactive login, run `claude` on the server. Copy the
 authorization URL it prints into your laptop's browser, and paste the resulting
 code back into the terminal.
@@ -144,7 +142,7 @@ cd ~/workspace && a attach --workspace "$PWD" --tag review
 ```
 
 Everything the agent did while you were gone is still there. Long refactors,
-test loops, and installs all survive disconnects.
+test loops, and installs keep running when your SSH connection drops.
 
 tmux is the default answer. If it's already your habit, stick with it:
 `tmux new -s agent` starts a session and `tmux attach -t agent` brings it
@@ -184,14 +182,13 @@ The one annoyance with the setup above is that it still requires an SSH client
 and your config file on whatever machine you're sitting at. That's the reason I
 built [PocketShell](https://pocketshell.io/#how): it's a real terminal to your
 saved hosts, in a browser tab. The `a attach` step above works from a tablet
-or a locked-down work laptop with nothing installed, which is where a lot of
-agent babysitting happens.
+or a locked-down work laptop with nothing installed.
 
 ## To learn more
 
 Keep going with these:
 
-- Keep long jobs alive: [tmux sessions that survive disconnects](/blog/tmux-persistent-ssh-sessions/)
+- Keep long jobs alive: [Keep tmux sessions running after an SSH disconnect](/blog/tmux-persistent-ssh-sessions/)
 - Organize your hosts: [`~/.ssh/config` examples](/blog/ssh-config-file/)
 - [Codex CLI on a remote server: the auth problem](https://medium.com/@djangoist/how-to-log-into-codex-cli-on-a-remote-server-0798162da0b2)
 - [Running any AI tool remotely with SSH + tmux](https://stacktoheap.com/blog/2026/02/15/how-i-code-from-the-gym-part-2/)
