@@ -2,14 +2,14 @@
 layout: aplexer
 permalink: /aplexer/
 title: "aplexer: durable PTY sessions for coding agents"
-description: "Run Claude Code or Codex on a remote machine and reconnect to the same terminal session. aplexer runs on Linux, macOS and Windows."
+description: "aplexer is an open source terminal multiplexer for coding agents."
 og_image: /images/aplexer/og-cover.png
 ---
 <section class="ax-hero">
   <div class="container">
-    <p class="ax-kicker">Open Source Under Apache 2.0</p>
+    <p class="ax-kicker">Apache License 2.0</p>
     <h1>aplexer</h1>
-    <p class="ax-lede">Start Claude Code or Codex over SSH. If your connection drops, the agent keeps running on the host. Connect again and pick up the session by project and name.</p>
+    <p class="ax-lede">You can use aplexer in much the same way you'd use tmux. You log in to a remote machine to start Claude Code or Codex and leave it running there when you log out. Each agent gets a terminal of its own.</p>
     <div class="ax-actions">
       <div class="ax-install-group">
         <code class="ax-install" id="ax-install-cmd"><span aria-hidden="true">$</span> python -m pip install aplexer</code>
@@ -27,7 +27,7 @@ og_image: /images/aplexer/og-cover.png
         </picture>
       </div>
       <figcaption>
-        <span>Under each workspace you can see the state and CPU use of its sessions.</span>
+        <span>The <code>review</code> row shows Claude waiting for an answer while the shell above it runs the build.</span>
         <a class="ax-shot-full" href="/images/aplexer/list.svg" target="_blank" rel="noopener">Full size screenshot ↗</a>
       </figcaption>
     </figure>
@@ -36,15 +36,15 @@ og_image: /images/aplexer/og-cover.png
 
 <section class="ax-section">
   <div class="container">
-    <h2>Session Workers</h2>
-    <p class="ax-sub">aplexer starts a worker process for each session. The worker runs the terminal and keeps its scrollback. In <code>a list</code> you can find each session under its working directory and the tag you gave it.</p>
+    <h2>Returning to a session</h2>
+    <p class="ax-sub">The name you attach to depends on which directory you're in. You can attach with <code>a attach review</code> in <code>~/git/demo-api</code>. From a different project, give both parts of the name, as in <code>a attach demo-api:review</code>. This also works if a session in the other project happens to be called <code>review</code>.</p>
     <div class="ax-grid">
-      <article><h3>Reconnect to a Session</h3><p>You can close your SSH client and return to the same terminal and scrollback.</p></article>
-      <article><h3>One Worker per Session</h3><p>The worker starts and stops with its session. There's no shared daemon.</p></article>
-      <article><h3>Agent Status and Messages</h3><p>Check which agent is running or waiting for input. Agents can send messages to other sessions in the same workspace.</p></article>
-      <article><h3>JSON Output</h3><p>Use <code>--json</code> in scripts and refer to a session by a selector such as <code>myrepo:review</code>.</p></article>
-      <article><h3>Optional resource isolation</h3><p>Cap a runaway agent with a memory limit and a process limit using two flags. Limits need cgroup-v2 delegation on Linux.</p></article>
-      <article><h3>Several devices, one session</h3><p>Attach from a laptop and a phone at the same time. The session runs at the smallest size attached, and typing never resizes it.</p></article>
+      <article><h3>After logging out</h3><p>The SSH client goes away, but the worker still has the terminal open on the host. That's why you can read the old scrollback when you get back.</p></article>
+      <article><h3>If the worker dies</h3><p>You lose that terminal, but you can still attach to the others because each of them has a worker of its own.</p></article>
+      <article><h3>Messages between agents</h3><p>If two agents work in the same project, one can leave the other a message. For example, an agent that has finished a patch can send its filename to <code>review</code>.</p></article>
+      <article><h3>Session names in scripts</h3><p><code>a list --json</code> gives you the workspace and the tag for each session. You can use those with the other commands, just as you would at the keyboard.</p></article>
+      <article><h3>Memory and process limits</h3><p>On Linux you can tell aplexer how much memory the session gets when you start it. The flags <code>--memory 2G --pids 100</code> allow up to 2 GiB and 100 tasks.</p></article>
+      <article><h3>Laptop and phone</h3><p>You can leave the laptop attached and use a phone at the same time. Both have to be able to show the screen, so aplexer takes the smaller height and the smaller width. Typing won't change that.</p></article>
     </div>
   </div>
 </section>
@@ -52,8 +52,8 @@ og_image: /images/aplexer/og-cover.png
 <section class="ax-section">
   <div class="container ax-split">
     <div>
-      <h2>Start, List and Attach</h2>
-      <p class="ax-sub">Press <kbd>Ctrl-b</kbd> then <kbd>d</kbd> to detach and leave the command running.</p>
+      <h2>Trying it out</h2>
+      <p class="ax-sub">Start with a shell if you'd like to see how this works. Once you're attached, press <kbd>Ctrl-b</kbd> and let go, then press <kbd>d</kbd>. You should be back where you started. Try attaching again.</p>
       <pre class="ax-code"><code><span class="c"># 1. start a session in the current directory, tagged "main"</span>
 a start
 
@@ -75,7 +75,7 @@ a - codex review</code></pre>
         </picture>
       </div>
       <figcaption>
-        <span>A real capture from aplexer 0.1.26 (<code>a capture --screen --svg</code>): the list command inside a session, with the status bar showing the session tag, state, engine and sibling sessions.</span>
+        <span>The screenshot was taken inside <code>/tmp/demo-api</code> with <code>a capture --screen --svg</code> in aplexer 0.1.26.</span>
         <a class="ax-shot-full" href="/images/aplexer/live-list.png" target="_blank" rel="noopener">Full size screenshot ↗</a>
       </figcaption>
     </figure>
@@ -92,28 +92,28 @@ a - codex review</code></pre>
         </picture>
       </div>
       <figcaption>
-        <span>The status bar shows the keys for detaching and opening help.</span>
+        <span>If you forget the keys to detach, look at the bottom of the terminal.</span>
         <a class="ax-shot-full" href="/images/aplexer/attach.svg" target="_blank" rel="noopener">Full size screenshot ↗</a>
       </figcaption>
     </figure>
     <div>
-      <h2>Agent Status in the Session List</h2>
-      <p class="ax-sub">Run <code>a init</code> to install hooks for supported agents. Use <code>a list</code> to see which sessions are running and which agents have asked for input.</p>
+      <h2>Waiting for a reply</h2>
+      <p class="ax-sub">First run <code>a init</code> for the agents with hooks. Otherwise, a quiet agent and an agent that's waiting for an answer can look much the same. In the session list you'll see these states.</p>
       <ul class="ax-states">
         <li><code>running</code> activity detected or reported</li>
         <li><code>idle</code> alive with no recent activity</li>
         <li><code>waiting</code> the agent said it needs you</li>
-        <li><code>exited</code> / <code>failed</code> the workload ended or died</li>
+        <li><code>exited</code> / <code>failed</code> the command finished or failed</li>
       </ul>
-      <p>Use <code>a engines</code> to see which commands aplexer found on your <code>PATH</code>. You can launch Claude Code or Codex, or start a plain shell.</p>
+      <p><code>a engines</code> will tell you which agents it found on your <code>PATH</code>. You can always start a plain shell.</p>
     </div>
   </div>
 </section>
 
 <section class="ax-section">
   <div class="container">
-    <h2>Send Input and Capture Output</h2>
-    <p class="ax-sub">Use <code>a send</code> to type into a session and <code>a capture</code> to see what's on its screen.</p>
+    <h2>Answering from the shell</h2>
+    <p class="ax-sub">You can attach and type, but there are times when it's easier to send a line of text from the terminal you're already in. That's what <code>a send</code> does.</p>
     <pre class="ax-code"><code><span class="c"># type into a session; --enter presses Enter after the text</span>
 a send review "fix the flaky test" --enter
 
@@ -130,17 +130,17 @@ a watch --jsonl</code></pre>
 
 <section class="ax-section">
   <div class="container">
-    <h2>Installation and Requirements</h2>
+    <h2>Installation</h2>
     <div class="ax-grid ax-grid-2">
       <article>
-        <h3>Install</h3>
-        <p>The package is on PyPI and needs Python 3.11 or newer. The package includes precompiled binaries and gives you the <code>a</code> command, the <code>aplexer</code> binary and the <code>aplexer</code> Python package. To build from source you need Rust 1.85 or newer.</p>
+        <h3>Python and Rust</h3>
+        <p>For pip you'll need Python 3.11 or later. The wheel includes both binaries (<code>a</code> and <code>aplexer</code>) and the Python package. If you're compiling it yourself, you'll need Rust 1.85 or later.</p>
         <pre class="ax-code"><code>python -m pip install aplexer
 a start</code></pre>
       </article>
       <article>
         <h3>Platforms</h3>
-        <p>Linux (x86_64 or aarch64), macOS 11 or newer (x86_64 or arm64), and Windows 10 1809 or newer. Resource limits need a systemd user session with cgroup v2 delegation on Linux. aplexer rejects launches with resource limits on macOS and Windows. Run <code>a doctor</code> to check your environment.</p>
+        <p>Prebuilt binaries are available for the following systems.</p><ul><li>Linux on x86_64 or aarch64</li><li>macOS 11 or later on Intel or Apple silicon</li><li>Windows 10 version 1809 or later</li></ul><p>Memory and process limits require a Linux systemd user session with cgroup v2 delegation. Run <code>a doctor</code> to check whether the host supports limits. On macOS and Windows, a session with limits fails to start.</p>
       </article>
     </div>
   </div>
@@ -149,7 +149,7 @@ a start</code></pre>
 <section class="ax-section">
   <div class="container">
     <h2>aplexer and PocketShell</h2>
-    <p class="ax-sub">You can attach to aplexer from any SSH terminal. PocketShell also lists those sessions in its desktop, web and Android apps.</p>
+    <p class="ax-sub">The same sessions appear in PocketShell on desktop, web and Android. You can also use any SSH terminal.</p>
     <div class="ax-actions">
       <a class="button primary" href="/">PocketShell ↗</a>
       <a class="button" href="https://github.com/PocketShell-io/aplexer#readme">Read the README ↗</a>
@@ -161,8 +161,8 @@ a start</code></pre>
 {% if ax_posts.size > 0 %}
 <section class="ax-section" id="articles">
   <div class="container">
-    <h2>Articles About aplexer</h2>
-    <p>On AI Shipping Blog, Alexey Grigorev describes his move from tmux to one worker per agent session. Read <a href="https://aishippingblog.com/p/aplexer-why-i-stopped-using-tmux">Why I Stopped Using tmux and Built aplexer</a>.</p>
+    <h2>The move from tmux</h2>
+    <p>The original problem was a development machine that sometimes ran out of RAM and lost every terminal on its tmux server. Read <a href="https://aishippingblog.com/p/aplexer-why-i-stopped-using-tmux">the author's account of replacing tmux</a> on AI Shipping Blog.</p>
     <div class="cards blog-cards">{% for p in ax_posts %}
       <a class="card card-link" href="{{ p.url }}">{% if p.cover %}
         <img class="card-cover" src="{{ p.cover }}" alt="" width="1200" height="630" loading="lazy" />{% endif %}
