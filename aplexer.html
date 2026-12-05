@@ -54,38 +54,13 @@ og_image: /images/aplexer/og-cover.png
   </div>
 </section>
 
-<section class="ax-section">
-  <div class="container">
-    <h2>Returning to a session</h2>
-    <p class="ax-sub">The name you attach to depends on which directory you're in. You can attach with <code>a attach review</code> in <code>~/git/demo-api</code>. From a different project, give both parts of the name, as in <code>a attach demo-api:review</code>. This also works if a session in the other project happens to be called <code>review</code>.</p>
-    <div class="ax-grid">
-      <article><h3>After logging out</h3><p>The SSH client goes away, but the worker still has the terminal open on the host. That's why you can read the old scrollback when you get back.</p></article>
-      <article><h3>If the worker dies</h3><p>You lose that terminal, but you can still attach to the others because each of them has a worker of its own.</p></article>
-      <article><h3>Messages between agents</h3><p>If two agents work in the same project, one can leave the other a message. For example, an agent that has finished a patch can send its filename to <code>review</code>.</p></article>
-      <article><h3>Session names in scripts</h3><p><code>a list --json</code> gives you the workspace and the tag for each session. You can use those with the other commands, just as you would at the keyboard.</p></article>
-      <article><h3>Memory and process limits</h3><p>On Linux you can tell aplexer how much memory the session gets when you start it. The flags <code>--memory 2G --pids 100</code> allow up to 2 GiB and 100 tasks.</p></article>
-      <article><h3>Laptop and phone</h3><p>You can leave the laptop attached and use a phone at the same time. Both have to be able to show the screen, so aplexer takes the smaller height and the smaller width. Typing won't change that.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="ax-section">
+<section class="ax-section" id="find-a-session">
   <div class="container ax-split">
     <div>
-      <h2>Trying it out</h2>
-      <p class="ax-sub">Start with a shell if you'd like to see how this works. Once you're attached, press <kbd>Ctrl-b</kbd> and let go, then press <kbd>d</kbd>. You should be back where you started. Try attaching again.</p>
-      <pre class="ax-code"><code><span class="c"># 1. start a session in the current directory, tagged "main"</span>
-a start
-
-<span class="c"># 2. see every session, grouped by workspace</span>
-a list
-
-<span class="c"># 3. attach to it</span>
-a attach main
-
-<span class="c"># or skip step 1: create the session, or attach if it exists</span>
-a -
-a - codex review</code></pre>
+      <h2>Find a session</h2>
+      <p class="ax-sub">Use <code>a list</code> to find the project and tag. Include both when you attach from another directory.</p>
+      <pre class="ax-code"><code>a list
+a attach demo-api:review</code></pre>
     </div>
     <figure class="ax-shot">
       <div class="ax-frame">
@@ -95,7 +70,7 @@ a - codex review</code></pre>
         </picture>
       </div>
       <figcaption>
-        <span>The screenshot was taken inside <code>/tmp/demo-api</code> with <code>a capture --screen --svg</code> in aplexer 0.1.26.</span>
+        <span>The <code>here</code> marker identifies the directory where you ran <code>a list</code>.</span>
         <a class="ax-shot-full" href="/images/aplexer/live-list.png" target="_blank" rel="noopener">Full size screenshot ↗</a>
       </figcaption>
     </figure>
@@ -112,39 +87,28 @@ a - codex review</code></pre>
         </picture>
       </div>
       <figcaption>
-        <span>If you forget the keys to detach, look at the bottom of the terminal.</span>
+        <span>The status bar shows the session tag and detach keys.</span>
         <a class="ax-shot-full" href="/images/aplexer/attach.svg" target="_blank" rel="noopener">Full size screenshot ↗</a>
       </figcaption>
     </figure>
     <div>
-      <h2>Waiting for a reply</h2>
-      <p class="ax-sub">First run <code>a init</code> for the agents with hooks. Otherwise, a quiet agent and an agent that's waiting for an answer can look much the same. In the session list you'll see these states.</p>
+      <h2>Agent status</h2>
+      <p class="ax-sub">Run <code>a init</code> to install agent hooks. With the hooks active, <code>a list</code> marks agents that have asked for input as <code>waiting</code>.</p>
       <ul class="ax-states">
         <li><code>running</code> activity detected or reported</li>
         <li><code>idle</code> alive with no recent activity</li>
-        <li><code>waiting</code> the agent said it needs you</li>
         <li><code>exited</code> / <code>failed</code> the command finished or failed</li>
       </ul>
-      <p><code>a engines</code> will tell you which agents it found on your <code>PATH</code>. You can always start a plain shell.</p>
     </div>
   </div>
 </section>
 
 <section class="ax-section">
   <div class="container">
-    <h2>Answering from the shell</h2>
-    <p class="ax-sub">You can attach and type, but there are times when it's easier to send a line of text from the terminal you're already in. That's what <code>a send</code> does.</p>
-    <pre class="ax-code"><code><span class="c"># type into a session; --enter presses Enter after the text</span>
-a send review "fix the flaky test" --enter
-
-<span class="c"># see what a session shows right now, or as an SVG picture</span>
-a capture review --screen
-a capture review --screen --svg -o review.svg
-
-<span class="c"># message a sibling session, set limits, stream events</span>
-a message send --to review "done, see api.md"
-a start --engine codex --memory 2G --pids 100
-a watch --jsonl</code></pre>
+    <h2>Read and reply from another terminal</h2>
+    <p class="ax-sub">If <code>review</code> is waiting, capture its screen before you reply.</p>
+    <pre class="ax-code"><code>a capture demo-api:review --screen
+a send demo-api:review "run the tests" --enter</code></pre>
   </div>
 </section>
 
@@ -154,7 +118,7 @@ a watch --jsonl</code></pre>
     <div class="ax-grid ax-grid-2">
       <article>
         <h3>Python and Rust</h3>
-        <p>For pip you'll need Python 3.11 or later. The wheel includes both binaries (<code>a</code> and <code>aplexer</code>) and the Python package. If you're compiling it yourself, you'll need Rust 1.85 or later.</p>
+        <p>Use Python 3.11 or later for pip, or Rust 1.85 or later to build from source.</p>
         <pre class="ax-code"><code>python -m pip install aplexer
 a start</code></pre>
       </article>
@@ -169,7 +133,7 @@ a start</code></pre>
 <section class="ax-section">
   <div class="container">
     <h2>aplexer and PocketShell</h2>
-    <p class="ax-sub">The same sessions appear in PocketShell on desktop, web and Android. You can also use any SSH terminal.</p>
+    <p class="ax-sub">PocketShell can open your aplexer sessions from desktop, web or Android.</p>
     <div class="ax-actions">
       <a class="button primary" href="/">PocketShell ↗</a>
       <a class="button" href="https://github.com/PocketShell-io/aplexer#readme">Read the README ↗</a>
