@@ -10,11 +10,11 @@ description: "When to keep tmux, switch to GNU Screen or Zellij, or move to a co
 keywords: [tmux alternatives, tmux alternative, gnu screen, zellij, aplexer, herdr, byobu, coding agent runtime]
 ---
 
-Most developers switch away from `tmux` because either daily layouts feel hard to configure or `tmux ls` stops helping once five coding agents run across remote servers.
+`tmux ls` shows session names and nothing else. That's fine for shells and builds, but it can't tell you which of five coding agents on three servers is waiting on an approval.
 
-If you want panes that are easier to arrange and discoverable shortcuts, pick another general terminal multiplexer. If you want to track agent states, transcripts, and approvals across sessions, a coding-agent runtime handles work `tmux` was never built for.
+For easier pane layouts, look at another multiplexer such as GNU Screen or Zellij. For agent states, transcripts, and approvals, look at a coding-agent runtime such as aplexer or herdr.
 
-Note: I build [PocketShell](https://pocketshell.io/) and [aplexer](https://github.com/PocketShell-io/aplexer), so weigh my notes on them with that context. I still use `tmux` for plain shells, and I've included independent alternatives here. I've also separated what I ran locally on December 5, 2026 from what comes only from official documentation.
+[PocketShell](https://pocketshell.io/) maintains this site and builds [aplexer](https://github.com/PocketShell-io/aplexer), so read the aplexer coverage with that in mind. We ran the detach tests on December 5, 2026. Everything else comes from official documentation.
 
 ## Decision criteria
 
@@ -31,19 +31,19 @@ Before you switch, match the tool to the problem you're trying to fix:
 
 You don't need a `tmux` alternative if your sessions hold shells, builds, `rsync` transfers, or database migrations. On a Linux or BSD host, [tmux](https://github.com/tmux/tmux) installs from the default package repo. It uses little memory and keeps sessions alive across dropped SSH connections.
 
-I keep `tmux` for quick, one-off server work where I attach, check a log, and detach. I also keep it for shell scripts that control panes directly with `tmux send-keys` or `tmux capture-pane`. If you want a minimal setup for keeping SSH sessions alive, see my [persistent tmux sessions guide](/blog/tmux-persistent-ssh-sessions/).
+`tmux` suits quick server work where you attach, check a log, and detach. It also suits shell scripts that control panes directly with `tmux send-keys` or `tmux capture-pane`. For a minimal setup that keeps SSH sessions alive, see the [persistent tmux sessions guide](/blog/tmux-persistent-ssh-sessions/).
 
 ## General multiplexers: GNU Screen, Zellij, and Byobu
 
-[GNU Screen](https://www.gnu.org/software/screen/) predates `tmux` and still ships on minimal images and older servers. You start a named session with `screen -S work`, detach with `Ctrl-a d`, and reattach with `screen -r work`. I use Screen when I SSH into a server I don't own and `tmux` isn't installed.
+[GNU Screen](https://www.gnu.org/software/screen/) predates `tmux` and still ships on minimal images and older servers. You start a named session with `screen -S work`, detach with `Ctrl-a d`, and reattach with `screen -r work`. It's a reasonable fallback when `tmux` isn't installed and you can't add packages.
 
 Screen is harder to use because split layouts, copy mode, and multi-session scripting take more effort than in `tmux`. Screen also doesn't show whether an AI agent inside a window is busy or waiting for input.
 
-[Zellij](https://zellij.dev/) targets developers who want `tmux` power without memorizing prefix key combinations (like `Ctrl-b` in `tmux`) right away. Note: Zellij wasn't installed on my Linux test host on December 5, 2026. I pulled these details from the [official Zellij site](https://zellij.dev/) and [GitHub releases](https://github.com/zellij-org/zellij) (v0.46.1) rather than a local run.
+[Zellij](https://zellij.dev/) targets developers who want `tmux` power without memorizing prefix key combinations (like `Ctrl-b` in `tmux`) right away. We didn't test Zellij, so these details come from the [official Zellij site](https://zellij.dev/) and [GitHub releases](https://github.com/zellij-org/zellij) (v0.46.1).
 
 According to its documentation, Zellij shows a live keybinding bar at the bottom of the screen and reads workspace layouts from KDL files. It supports floating or stacked panes and runs plugins compiled to WebAssembly. Recent v0.46.x releases added an attention inbox (`Ctrl-o i`) and `OSC 7501` (terminal escape sequence for reporting status) support. That moves Zellij closer to agent-aware tooling while staying a general terminal workspace. Choose Zellij if you spend your day arranging panes locally or over SSH and want discoverable defaults right away.
 
-[Byobu](https://www.byobu.org/) often appears on lists of `tmux` alternatives, yet it isn't a separate multiplexer runtime. Byobu is a configuration and status-bar frontend that runs on top of `tmux` (its default on modern Linux) or GNU Screen. On my test host, `byobu --version` reports `byobu version 6.11` wrapping `tmux 3.4`. It helps if you want `F2`, `F3`, and `F4` window keys plus bars showing system metrics without writing a `.tmux.conf`, though behind it you're still running `tmux`.
+[Byobu](https://www.byobu.org/) often appears on lists of `tmux` alternatives, yet it isn't a separate multiplexer runtime. Byobu is a configuration and status-bar frontend that runs on top of `tmux` (its default on modern Linux) or GNU Screen. In our test, `byobu --version` reports `byobu version 6.11` wrapping `tmux 3.4`. It helps if you want `F2`, `F3`, and `F4` window keys plus bars showing system metrics without writing a `.tmux.conf`, though behind it you're still running `tmux`.
 
 ## Coding-agent runtimes: aplexer and herdr
 
@@ -53,7 +53,7 @@ General multiplexers treat every pane as an opaque byte stream. Once you run Cla
 
 Then `a list` detects the live agent process and reports whether it's `running`, `waiting`, or `idle`. It also includes `a capture`, `a transcript`, and `--json` output for scripts. If you want a direct comparison, read [aplexer vs tmux](/blog/aplexer-vs-tmux/) or [PocketShell vs tmux](/blog/pocketshell-vs-tmux/).
 
-[herdr](https://herdr.dev/) uses a desktop and phone app instead. Note: herdr wasn't installed on my Linux test host on December 5, 2026. I pulled these details from the [official herdr site](https://herdr.dev/) and [herdr GitHub repo](https://github.com/herdrdev/herdr) rather than a local run.
+[herdr](https://herdr.dev/) uses a desktop and phone app instead. We didn't test herdr, so these details come from the [official herdr site](https://herdr.dev/) and [herdr GitHub repo](https://github.com/herdrdev/herdr).
 
 Its documentation describes three layers:
 
@@ -65,9 +65,9 @@ According to the herdr docs, agents report status over `OSC 7501` into an inbox 
 
 ## Reproducible local detach and reattach test
 
-You can easily test session persistence locally. On December 5, 2026, I ran the same harmless counter loop inside `tmux 3.4`, `GNU Screen 4.09.01` and `aplexer 0.1.26` on Linux. I wanted to confirm that each keeps the child process alive while detached and lets you read its output without attaching interactively.
+On December 5, 2026, we ran the same harmless counter loop inside `tmux 3.4`, `GNU Screen 4.09.01` and `aplexer 0.1.26` on Linux. The goal was to confirm that each keeps the child process alive while detached and lets you read its output without attaching interactively.
 
-First, I started a detached session in `tmux 3.4` and captured its pane output before cleaning up:
+First, we started a detached session in `tmux 3.4` and captured its pane output before cleaning up:
 
 ```bash
 tmux -S /tmp/tmux-alt-test.sock new-session -d -s alt-test \
@@ -88,7 +88,7 @@ tick:1
 tick:2
 ```
 
-Next, I ran the same loop in `GNU Screen 4.09.01` and dumped the screen buffer with `hardcopy`:
+Next, we ran the same loop in `GNU Screen 4.09.01` and dumped the screen buffer with `hardcopy`:
 
 ```bash
 screen -dmS alt-screen-test bash -c \
@@ -110,7 +110,7 @@ tick:1
 tick:2
 ```
 
-Finally, I ran the same loop in `aplexer 0.1.26` and read the live screen with `a capture`:
+Finally, we ran the same loop in `aplexer 0.1.26` and read the live screen with `a capture`:
 
 ```bash
 a start --workspace /tmp --tag alt-test -- \
