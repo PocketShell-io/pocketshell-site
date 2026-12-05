@@ -6,31 +6,51 @@ description: "aplexer is an open source terminal multiplexer for coding agents."
 og_image: /images/aplexer/og-cover.png
 ---
 <section class="ax-hero">
-  <div class="container">
-    <p class="ax-kicker">Apache License 2.0</p>
-    <h1>aplexer</h1>
-    <p class="ax-lede">You can use aplexer in much the same way you'd use tmux. You log in to a remote machine to start Claude Code or Codex and leave it running there when you log out. Each agent gets a terminal of its own.</p>
-    <div class="ax-actions">
-      <div class="ax-install-group">
-        <code class="ax-install" id="ax-install-cmd"><span aria-hidden="true">$</span> python -m pip install aplexer</code>
-        <button type="button" class="ax-copy" data-copy-text="python -m pip install aplexer" aria-describedby="ax-copy-feedback">Copy</button>
-        <span class="ax-copy-feedback" id="ax-copy-feedback" role="status" aria-live="polite" hidden>Copied to clipboard</span>
+  <div class="container ax-hero-layout">
+    <div class="ax-intro">
+      <p class="ax-kicker">Apache License 2.0</p>
+      <h1>aplexer</h1>
+      <p class="ax-lede">You can use aplexer in much the same way you'd use tmux. You log in to a remote machine to start Claude Code or Codex and leave it running there when you log out. Each agent gets a terminal of its own.</p>
+      <div class="ax-actions">
+        <div class="ax-install-group">
+          <span class="ax-prompt" aria-hidden="true">$</span>
+          <code class="ax-install" id="ax-install-cmd">python -m pip install aplexer</code>
+          <button type="button" class="ax-copy" aria-label="Copy install command" title="Copy install command" hidden>
+            <span class="ax-copy-icon" aria-hidden="true"></span>
+          </button>
+          <span class="ax-copy-feedback" id="ax-copy-feedback" role="status"></span>
+        </div>
+        <div class="ax-action-links">
+          <a class="button primary" href="https://github.com/PocketShell-io/aplexer">View on GitHub ↗</a>
+          <a class="button" href="https://pypi.org/project/aplexer/">PyPI ↗</a>
+        </div>
       </div>
-      <a class="button primary" href="https://github.com/PocketShell-io/aplexer">View on GitHub ↗</a>
-      <a class="button" href="https://pypi.org/project/aplexer/">PyPI ↗</a>
     </div>
-    <figure class="ax-shot ax-shot-hero">
-      <div class="ax-frame">
-        <picture>
-          <source media="(max-width: 600px)" srcset="/images/aplexer/list-mobile.svg" width="680" height="580" />
-          <img src="/images/aplexer/list.svg" width="1862" height="680" alt="Terminal output of a list: three workspaces (demo-api, demo-pipeline, demo-web) with each session's tag, engine, state (running, waiting, idle), age, process count and CPU usage" />
-        </picture>
+    <section class="ax-demo" aria-label="Claude Code walkthrough">
+      <div class="ax-demo-tabs" role="tablist" aria-label="Walkthrough steps" hidden>
+        <button type="button" role="tab" id="ax-tab-start" aria-controls="ax-demo-start" aria-selected="true">Start Claude</button>
+        <button type="button" role="tab" id="ax-tab-connect" aria-controls="ax-demo-connect" aria-selected="false" tabindex="-1">Connect</button>
+        <button type="button" role="tab" id="ax-tab-reconnect" aria-controls="ax-demo-reconnect" aria-selected="false" tabindex="-1">Reconnect</button>
       </div>
-      <figcaption>
-        <span>The <code>review</code> row shows Claude waiting for an answer while the shell above it runs the build.</span>
-        <a class="ax-shot-full" href="/images/aplexer/list.svg" target="_blank" rel="noopener">Full size screenshot ↗</a>
-      </figcaption>
-    </figure>
+      <div class="ax-demo-panel" id="ax-demo-start">
+        <h2>Start Claude</h2>
+        <pre class="ax-demo-terminal"><code><span class="ax-prompt" aria-hidden="true">$ </span>cd ~/git/demo-api
+<span class="ax-prompt" aria-hidden="true">$ </span>a start --engine claude <span class="ax-demo-argument">--tag review</span></code></pre>
+        <p>Start Claude Code on the remote machine with the tag <code>review</code>.</p>
+      </div>
+      <div class="ax-demo-panel" id="ax-demo-connect">
+        <h2>Connect</h2>
+        <pre class="ax-demo-terminal"><code><span class="ax-prompt" aria-hidden="true">$ </span>a attach review</code></pre>
+        <p>Open the session from the same directory and type into Claude's terminal.</p>
+      </div>
+      <div class="ax-demo-panel" id="ax-demo-reconnect">
+        <h2>Reconnect</h2>
+        <pre class="ax-demo-terminal"><code><span class="ax-prompt"># After reconnecting over SSH</span>
+<span class="ax-prompt" aria-hidden="true">$ </span>cd ~/git/demo-api
+<span class="ax-prompt" aria-hidden="true">$ </span>a attach review</code></pre>
+        <p>Press <kbd>Ctrl-b</kbd>, then <kbd>d</kbd> to detach and leave Claude running on the host. Attach to the same session after reconnecting over SSH.</p>
+      </div>
+    </section>
   </div>
 </section>
 

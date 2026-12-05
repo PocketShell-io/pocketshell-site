@@ -4,13 +4,42 @@
 .ax-hero h1 { margin: 0 0 24px; font-size: clamp(56px, 9vw, 112px); line-height: .95; letter-spacing: -.045em; font-weight: 600; color: var(--accent); }
 .ax-lede { max-width: 760px; margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: var(--muted); }
 .ax-lede code, .aplexer-page p code, .aplexer-page li code { font: .88em var(--mono); color: var(--ink); background: var(--terminal); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; }
-.ax-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 32px; }
-.ax-install-group { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; min-width: 0; max-width: 100%; }
-.ax-install { display: inline-flex; gap: 10px; min-height: 44px; align-items: center; padding: 0 16px; font: 15px var(--mono); color: var(--ink); background: var(--terminal); border: 1px solid var(--rule); border-radius: 6px; max-width: 100%; overflow-x: auto; white-space: nowrap; }
-.ax-install span { color: var(--muted); }
-.ax-copy { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 10px 16px; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--white); border: 1px solid #6e7681; border-radius: 6px; cursor: pointer; white-space: nowrap; }
-.ax-copy:hover { background: #1c2027; }
-.ax-copy-feedback { font: 13px/1.5 var(--mono); color: var(--muted); }
+.ax-hero-layout { display: grid; align-items: center; gap: 64px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ax-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+.ax-intro .ax-actions { align-items: flex-start; flex-direction: column; }
+.ax-action-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.ax-install-group { position: relative; display: flex; align-items: center; gap: 8px; max-width: 100%; min-height: 44px; padding-left: 12px; background: var(--terminal); border: 1px solid var(--rule); border-radius: 6px; }
+.ax-install { min-width: 0; padding-block: 8px; font: 14px/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.ax-prompt { color: var(--muted); }
+.ax-install-group > .ax-prompt { font: 14px var(--mono); }
+.ax-copy { display: grid; flex: 0 0 44px; place-items: center; align-self: stretch; min-height: 44px; min-width: 44px; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 5px; cursor: pointer; }
+.ax-copy:hover, .ax-copy:focus-visible { color: var(--ink); background: var(--white); }
+.ax-copy-icon { position: relative; width: 16px; height: 16px; }
+.ax-copy-icon::before, .ax-copy-icon::after { position: absolute; width: 10px; height: 11px; border: 1px solid currentColor; border-radius: 2px; content: ""; }
+.ax-copy-icon::before { top: 0; left: 0; }
+.ax-copy-icon::after { right: 0; bottom: 0; background: var(--terminal); }
+.ax-copy:hover .ax-copy-icon::after, .ax-copy:focus-visible .ax-copy-icon::after { background: var(--white); }
+.ax-copy[data-state="copied"] { color: var(--accent); }
+.ax-copy[data-state="copied"] .ax-copy-icon::before { display: none; }
+.ax-copy[data-state="copied"] .ax-copy-icon::after { inset: 0; width: auto; height: auto; border: 0; background: transparent; content: "\2713"; font: 16px/1 system-ui, sans-serif; }
+.ax-copy-feedback { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ax-copy-feedback[data-error] { z-index: 1; inset: calc(100% + 4px) 0 auto auto; width: auto; height: auto; padding: 8px; clip-path: none; background: var(--white); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; font-size: 13px; white-space: normal; }
+.ax-demo { min-width: 0; overflow: hidden; background: var(--terminal); border: 1px solid var(--rule); border-radius: 10px; }
+.ax-demo-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-bottom: 1px solid var(--rule); background: var(--white); }
+.ax-demo-tabs button { min-height: 44px; padding: 4px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.ax-demo-tabs button[aria-selected="true"] { background: var(--terminal); color: var(--ink); }
+.ax-demo-tabs button:hover { color: var(--ink); }
+.ax-demo-tabs button:focus-visible, .ax-demo-panel:focus-visible { outline-offset: -2px; }
+.ax-demo-panel { display: grid; align-content: start; gap: 16px; min-width: 0; padding: 20px; }
+.ax-demo-panel + .ax-demo-panel { border-top: 1px solid var(--rule); }
+.ax-demo[data-ready] .ax-demo-panel { min-height: 200px; border-top: 0; }
+.ax-demo[data-ready] .ax-demo-panel h2 { display: none; }
+.ax-demo-panel h2 { margin: 0; color: var(--ink); font-size: 18px; }
+.ax-demo-terminal { min-height: 64px; margin: 0; font: 14px/1.6 var(--mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ax-demo-terminal code { font: inherit; }
+.ax-demo-argument { white-space: nowrap; }
+.ax-demo-panel p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.ax-copy[hidden], .ax-demo-tabs[hidden], .ax-demo-panel[hidden] { display: none; }
 .ax-shot { margin: 0; min-width: 0; }
 .ax-frame { overflow-x: auto; border-radius: 10px; }
 .ax-shot picture { display: block; }
@@ -18,8 +47,6 @@
 .ax-shot figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-top: 12px; font: 12px/1.7 var(--mono); color: var(--muted); }
 .ax-shot-full { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: var(--accent); text-decoration: none; white-space: nowrap; font: 12px/1.5 var(--mono); }
 .ax-shot-full:hover, .ax-shot-full:focus-visible { text-decoration: underline; }
-.ax-shot-hero { margin-top: 56px; }
-.ax-shot-hero .ax-frame { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7); }
 .ax-section { padding: 80px 0 0; }
 .ax-section h2 { margin: 0 0 20px; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -.03em; font-weight: 600; color: var(--ink); }
 .ax-sub { max-width: 760px; margin: 0 0 32px; font-size: 17px; line-height: 1.65; color: var(--muted); }
@@ -38,9 +65,9 @@
 .aplexer-page kbd { font: .85em var(--mono); color: var(--ink); background: var(--terminal); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; }
 .aplexer-page #articles { padding-bottom: 0; }
 .aplexer-page main { padding-bottom: 96px; }
-@media (max-width: 960px) { .ax-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .ax-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ax-demo { max-width: 640px; } .ax-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .ax-split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ax-split-flip .ax-shot { order: 2; } }
-@media (max-width: 600px) { .ax-grid, .ax-grid.ax-grid-2 { grid-template-columns: minmax(0, 1fr); } .ax-hero { padding-top: 48px; } .ax-section { padding-top: 56px; } .ax-grid article { padding: 20px; } .ax-install { font-size: 14px; } }
+@media (max-width: 600px) { .ax-grid, .ax-grid.ax-grid-2 { grid-template-columns: minmax(0, 1fr); } .ax-hero { padding-top: 32px; } .ax-section { padding-top: 56px; } .ax-grid article { padding: 20px; } .ax-demo-panel { padding: 16px; } .ax-demo-terminal { font-size: 13px; } .ax-install { font-size: 13px; } }
 
 .ax-split p { color: var(--muted); }
 
@@ -50,6 +77,7 @@
 .aplexer-page .footer-nav a { min-width: 44px; justify-content: center; padding-inline: 6px; }
 .aplexer-page .analytics-settings { min-height: 44px; min-width: 44px; }
 .aplexer-page .analytics-choice a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 350px) { .aplexer-page .site-nav { min-width: 0; overflow-x: auto; justify-content: flex-start; } }
 
 /* Consent banner: dark route styling so it matches the page, still fixed
    so first-visit consent stays visible and dismissible. On small screens the
