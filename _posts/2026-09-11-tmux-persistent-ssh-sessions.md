@@ -121,6 +121,7 @@ and it's the session layer PocketShell runs on.
 
 Keep going with these:
 
+- [tmux alternatives: general multiplexers vs agent runtimes](/blog/tmux-alternatives/)
 - [aplexer: an agent multiplexer for AI coding agents](/blog/aplexer-agent-multiplexer/)
 - [Run AI agents on a remote machine over SSH](/blog/ssh-ai-agents-remote-machines/)
 - [Stop idle sessions freezing: keepalives, tmux, mosh](/blog/keep-ssh-session-alive/)

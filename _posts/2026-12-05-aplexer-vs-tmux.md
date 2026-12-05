@@ -126,5 +126,5 @@ Stay with tmux when the panes hold shells, builds, log tails, migrations, or one
 
 Pick aplexer when the panes hold AI coding agents. If you run Claude, Codex or Gemini in parallel, if you check runs from a second device, if you want a script to list states or nudge a stuck run without attaching, the identity model pays off fast.
 
-Many of us end up with both. I keep tmux for `deploy` and `logs`. I keep agents in aplexer where `a list` tells me who waits. That split is also how [PocketShell](https://pocketshell.io/) runs its session layer under the browser terminal.
+Many of us end up with both. I keep tmux for `deploy` and `logs`. I keep agents in aplexer where `a list` tells me who waits. That split is also how [PocketShell](https://pocketshell.io/) runs its session layer under the browser terminal. For a broader look at GNU Screen, Zellij, Byobu, and herdr alongside aplexer, see our [tmux alternatives guide](/blog/tmux-alternatives/).
 

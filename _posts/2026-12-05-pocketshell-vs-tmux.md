@@ -83,6 +83,6 @@ Here's how I'd choose:
 - Lots of tmux habits: keep tmux for your panes and put the agents in PocketShell. Both run on the same server.
 - iPhone or iPad: PocketShell has no iOS app. Use tmux with an iOS SSH client, see [SSH from an iPad or iPhone](/blog/ssh-from-ipad-iphone/).
 
-I decide by where I'll be when I need the session. At the laptop, tmux is fine. On the couch with my phone, I open PocketShell.
+I decide by where I'll be when I need the session. At the laptop, tmux is fine. On the couch with my phone, I open PocketShell. If you're weighing other multiplexers or agent runtimes too, see our [tmux alternatives guide](/blog/tmux-alternatives/).
 
 Sources: [tmux](https://github.com/tmux/tmux) and the PocketShell [Android](https://github.com/PocketShell-io/pocketshell/releases/latest) and [desktop](https://github.com/PocketShell-io/pocketshell-desktop/releases/latest) release pages.
