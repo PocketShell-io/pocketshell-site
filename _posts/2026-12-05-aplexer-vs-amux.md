@@ -132,14 +132,24 @@ Multi device attach uses smallest common size, so a phone does not get cropped a
 
 ## Side by side
 
-| project | surface and substrate | phone and coordination story |
-|---|---|---|
-| mixpeek/amux | Web dashboard, native apps, cloud; Rust server over tmux 3.2+ | Native iOS/web apps over Tailscale or Cloud; task board, schedules, held delivery |
-| amuxhq/amux | Terminal app plus iPhone app; paired E2EE runtime | Native iPhone app with approvals, diff review, and cross-machine agent handoffs |
-| andyrewlee/amux | TUI dashboard; git worktrees plus tmux 3.2+ | Terminal TUI only; worktree isolation and UI commit/merge |
-| weill-labs/amux | TUI grid plus CLI API; own multiplexer server | Terminal plus API; structured JSON capture, `send-keys`, blocking `wait`, and `events` |
-| xiaoxiunique/amux | TUI picker plus Ghostty/fzf; single Rust wrapper over tmux | Terminal only; deterministic per-directory tmux sessions, no daemon |
-| aplexer | CLI plus `a` shortcuts; one worker per session, no daemon | Attach from any terminal incl phone (smallest common size); workspace inboxes and `--json` |
+- **mixpeek/amux**
+  - **Surface and substrate:** Web dashboard, native apps, cloud; Rust server over tmux 3.2+.
+  - **Phone and coordination:** Native iOS/web apps over Tailscale or Cloud; task board, schedules, held delivery.
+- **amuxhq/amux**
+  - **Surface and substrate:** Terminal app plus iPhone app; paired E2EE runtime.
+  - **Phone and coordination:** Native iPhone app with approvals, diff review, and cross-machine agent handoffs.
+- **andyrewlee/amux**
+  - **Surface and substrate:** TUI dashboard; git worktrees plus tmux 3.2+.
+  - **Phone and coordination:** Terminal TUI only; worktree isolation and UI commit/merge.
+- **weill-labs/amux**
+  - **Surface and substrate:** TUI grid plus CLI API; own multiplexer server.
+  - **Phone and coordination:** Terminal plus API; structured JSON capture, `send-keys`, blocking `wait`, and `events`.
+- **xiaoxiunique/amux**
+  - **Surface and substrate:** TUI picker plus Ghostty/fzf; single Rust wrapper over tmux.
+  - **Phone and coordination:** Terminal only; deterministic per-directory tmux sessions, no daemon.
+- **aplexer**
+  - **Surface and substrate:** CLI plus `a` shortcuts; one worker per session, no daemon.
+  - **Phone and coordination:** Attach from any terminal incl phone (smallest common size); workspace inboxes and `--json`.
 
 ## Decision guidance
 
