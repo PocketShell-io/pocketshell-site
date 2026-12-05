@@ -235,7 +235,7 @@ main {
 @media(max-width:640px){.blog-cards .card{padding:16px}.blog-cards .card h2{font-size:23px}.post{padding-top:40px}}
 
 /* Comparison-route chrome fixes (review 2026-12-05). Scoped to body.comparison. */
-.comparison .skip-link:focus { z-index: 30; }
+.comparison .skip-link:focus { z-index: 101; }
 .comparison .site-nav { overflow: visible; }
 .comparison .nav-link { min-height: 44px; }
 .comparison .analytics-choice {
@@ -248,6 +248,7 @@ main {
   padding: 16px;
   max-width: 520px;
   position: static;
+  z-index: auto;
   margin: 12px 16px;
   box-shadow: none;
 }
