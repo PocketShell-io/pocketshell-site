@@ -3,6 +3,7 @@
 <head>
   {% include analytics.html %}
   <script src="/js/external-links.js" defer></script>
+  <script src="/js/aplexer.js" defer></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ page.title | escape }}</title>
@@ -31,8 +32,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"aplexer","description":{{ page.description | jsonify }},"applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","license":"https://www.apache.org/licenses/LICENSE-2.0","codeRepository":"https://github.com/PocketShell-io/aplexer","url":"{{ site.url }}{{ page.url }}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body class="aplexer-page">
-  {% include topbar.html %}
   <a class="skip-link" href="#main">Skip to content</a>
+  {% include topbar.html %}
   <main id="main">
 {{ content }}
   </main>

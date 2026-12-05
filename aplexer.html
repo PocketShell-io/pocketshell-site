@@ -11,7 +11,11 @@ og_image: /images/aplexer/og-cover.png
     <h1>aplexer</h1>
     <p class="ax-lede">Durable PTY sessions for coding agents. Run <code>claude</code>, <code>codex</code>, <code>agy</code> (Antigravity), a plain shell or any command. Sessions keep running when you detach, survive a dropped connection, and stay addressable by project and name from any terminal.</p>
     <div class="ax-actions">
-      <code class="ax-install" aria-label="Install command"><span>$</span> python -m pip install aplexer</code>
+      <div class="ax-install-group">
+        <code class="ax-install" id="ax-install-cmd"><span aria-hidden="true">$</span> python -m pip install aplexer</code>
+        <button type="button" class="ax-copy" data-copy-text="python -m pip install aplexer" aria-describedby="ax-copy-feedback">Copy</button>
+        <span class="ax-copy-feedback" id="ax-copy-feedback" role="status" aria-live="polite" hidden>Copied to clipboard</span>
+      </div>
       <a class="button primary" href="https://github.com/PocketShell-io/aplexer">View on GitHub ↗</a>
       <a class="button" href="https://pypi.org/project/aplexer/">PyPI ↗</a>
     </div>
@@ -77,7 +81,7 @@ a - codex review</code></pre>
         <li><code>waiting</code> the agent said it needs you</li>
         <li><code>exited</code> / <code>failed</code> the workload ended or died</li>
       </ul>
-      <p>The README documents eight states in total. Engines it can launch include <code>claude</code>, <code>codex</code>, <code>antigravity</code>, <code>grok</code>, <code>opencode</code> and a plain <code>shell</code>; <code>a engines</code> shows what it found on your <code>PATH</code>.</p>
+      <p>The README documents eight states in total. Engines it can launch include <code>claude</code>, <code>codex</code>, <code>agy</code> (Antigravity), <code>grok</code>, <code>opencode</code> and a plain <code>shell</code>; <code>a engines</code> shows what it found on your <code>PATH</code>.</p>
     </div>
   </div>
 </section>

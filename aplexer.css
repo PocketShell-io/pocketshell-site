@@ -5,34 +5,60 @@
 .ax-lede { max-width: 760px; margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: var(--muted); }
 .ax-lede code, .aplexer-page p code, .aplexer-page li code { font: .88em var(--mono); color: var(--ink); background: var(--terminal); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; }
 .ax-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 32px; }
-.ax-install { display: inline-flex; gap: 10px; min-height: 44px; align-items: center; padding: 0 16px; font: 15px var(--mono); color: var(--ink); background: var(--terminal); border: 1px solid var(--rule); border-radius: 7px; max-width: 100%; overflow-x: auto; white-space: nowrap; }
-.ax-install span { color: #5d636d; }
+.ax-install-group { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; min-width: 0; max-width: 100%; }
+.ax-install { display: inline-flex; gap: 10px; min-height: 44px; align-items: center; padding: 0 16px; font: 15px var(--mono); color: var(--ink); background: var(--terminal); border: 1px solid var(--rule); border-radius: 6px; max-width: 100%; overflow-x: auto; white-space: nowrap; }
+.ax-install span { color: var(--muted); }
+.ax-copy { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 10px 16px; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--white); border: 1px solid #6e7681; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.ax-copy:hover { background: #1c2027; }
+.ax-copy-feedback { font: 13px/1.5 var(--mono); color: var(--muted); }
 .ax-shot { margin: 0; min-width: 0; }
 .ax-frame { overflow-x: auto; border-radius: 10px; }
-.ax-shot img { display: block; width: 100%; height: auto; background: #0c1016; border: 1px solid #303642; border-radius: 10px; }
+.ax-shot img { display: block; width: 100%; max-width: 100%; min-width: 0; height: auto; background: var(--terminal); border: 1px solid var(--rule); border-radius: 10px; }
 .ax-shot figcaption { margin-top: 12px; font: 12px/1.7 var(--mono); color: var(--muted); }
-.ax-shot-hero { margin-top: 56px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+.ax-shot-hero { margin-top: 56px; }
+.ax-shot-hero .ax-frame { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7); }
 .ax-section { padding: 80px 0 0; }
-.ax-section h2 { margin: 0 0 20px; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -.03em; font-weight: 600; color: #f3f4f6; }
+.ax-section h2 { margin: 0 0 20px; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -.03em; font-weight: 600; color: var(--ink); }
 .ax-sub { max-width: 760px; margin: 0 0 32px; font-size: 17px; line-height: 1.65; color: var(--muted); }
 .ax-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
 .ax-grid.ax-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ax-grid article { background: #121418; padding: 26px 26px 28px; min-width: 0; }
-.ax-grid h3 { margin: 0 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: #f3f4f6; }
-.ax-grid p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.ax-grid article { background: var(--white); padding: 24px 24px 28px; min-width: 0; }
+.ax-grid h3 { margin: 0 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.ax-grid p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--muted); }
 .ax-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .ax-split-flip .ax-shot { order: 0; }
 .ax-split .ax-sub { margin-bottom: 24px; }
-.ax-code { margin: 0; padding: 18px 20px; overflow-x: auto; font: 13.5px/1.7 var(--mono); color: #c9cdd3; background: var(--terminal); border: 1px solid #2a2e35; border-radius: 10px; }
+.ax-code { margin: 0; padding: 20px; overflow-x: auto; font: 14px/1.7 var(--mono); color: var(--ink); background: var(--terminal); border: 1px solid var(--rule); border-radius: 10px; }
 .ax-code code { background: none; border: 0; padding: 0; font: inherit; color: inherit; }
-.ax-code .c { color: #7a808a; }
+.ax-code .c { color: var(--muted); }
 .ax-states { margin: 0 0 16px; padding-left: 20px; color: var(--muted); line-height: 1.9; }
-.aplexer-page kbd { font: .85em var(--mono); color: var(--ink); background: var(--terminal); border: 1px solid #33383f; border-radius: 4px; padding: 1px 6px; }
+.aplexer-page kbd { font: .85em var(--mono); color: var(--ink); background: var(--terminal); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; }
 .aplexer-page #articles { padding-bottom: 0; }
 .aplexer-page main { padding-bottom: 96px; }
 @media (max-width: 960px) { .ax-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .ax-split { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ax-split-flip .ax-shot { order: 2; } }
-@media (max-width: 600px) { .ax-grid, .ax-grid.ax-grid-2 { grid-template-columns: minmax(0, 1fr); } .ax-hero { padding-top: 48px; } .ax-section { padding-top: 56px; } .ax-grid article { padding: 22px 20px; } .ax-install { font-size: 13.5px; } }
+@media (max-width: 600px) { .ax-grid, .ax-grid.ax-grid-2 { grid-template-columns: minmax(0, 1fr); } .ax-hero { padding-top: 48px; } .ax-section { padding-top: 56px; } .ax-grid article { padding: 20px; } .ax-install { font-size: 14px; } }
 
 .ax-split p { color: var(--muted); }
-@media (max-width: 700px) { .ax-shot img { min-width: 640px; } .ax-shot-hero img { min-width: 760px; } }
+
+/* Touch targets: 44px minimum on this route without touching shared chrome. */
+.aplexer-page .site-nav .nav-link { min-width: 44px; justify-content: center; }
+.aplexer-page .topbar-signin { min-width: 44px; justify-content: center; }
+.aplexer-page .footer-nav a { min-width: 44px; justify-content: center; padding-inline: 6px; }
+.aplexer-page .analytics-settings { min-height: 44px; min-width: 44px; }
+.aplexer-page .analytics-choice a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Consent banner: dark route styling so it matches the page, still fixed
+   so first-visit consent stays visible and dismissible. On small screens the
+   banner docks to the top so it never covers the hero install action;
+   reserved space while it is visible keeps content reachable. */
+.aplexer-page .skip-link { z-index: 101; }
+.aplexer-page .analytics-choice { background: var(--white); color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 8px 32px rgba(0, 0, 0, .5); font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.aplexer-page .analytics-choice a { color: var(--accent); }
+.aplexer-page .analytics-actions button { border-color: #6e7681; border-radius: 6px; background: transparent; color: var(--ink); }
+.aplexer-page:has(.analytics-choice:not([hidden])) { scroll-padding-bottom: 220px; }
+.aplexer-page:has(.analytics-choice:not([hidden])) main { padding-bottom: 200px; }
+@media (max-width: 700px) {
+  .aplexer-page:has(.analytics-choice:not([hidden])) .ax-actions { scroll-margin-bottom: 200px; }
+  .aplexer-page .analytics-choice { top: 8px; bottom: auto; }
+}
