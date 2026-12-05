@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="580" viewBox="0 0 680 580" role="img" aria-label="terminal">
+<rect x="1" y="1" width="678" height="578" rx="16" fill="#0c1016" stroke="#303642" stroke-width="2"/>
+<text x="32" y="60" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#56b6c2" xml:space="preserve">[1]</text>
+<text x="104.24" y="60" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#dee3ea" xml:space="preserve">~/git/demo-api</text>
+<text x="375.14" y="60" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#56b6c2" xml:space="preserve">← here</text>
+<text x="104.24" y="98" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="26" fill="#9da2a8" xml:space="preserve">3 active · 1 needs you · 90% cpu</text>
+<text x="32" y="140" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#6a6e75" xml:space="preserve">├── </text>
+<text x="104.24" y="140" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">1</text>
+<text x="140.36" y="140" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#dee3ea" xml:space="preserve">build</text>
+<text x="266.78" y="140" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">shell</text>
+<text x="483.5" y="140" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#98c379" xml:space="preserve">● running</text>
+<text x="32" y="180" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#6a6e75" xml:space="preserve">│   </text>
+<text x="104.24" y="180" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">2</text>
+<text x="140.36" y="180" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#dee3ea" xml:space="preserve">review</text>
+<text x="266.78" y="180" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">claude</text>
+<text x="483.5" y="180" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#e8c58a" xml:space="preserve">!waiting!</text>
+<text x="32" y="220" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#6a6e75" xml:space="preserve">└── </text>
+<text x="104.24" y="220" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">3</text>
+<text x="140.36" y="220" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#dee3ea" xml:space="preserve">main</text>
+<text x="266.78" y="220" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">codex</text>
+<text x="483.5" y="220" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#98c379" xml:space="preserve">● running</text>
+<text x="32" y="284" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#56b6c2" xml:space="preserve">[2]</text>
+<text x="104.24" y="284" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#dee3ea" xml:space="preserve">~/git/demo-pipeline</text>
+<text x="104.24" y="320" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="26" fill="#9da2a8" xml:space="preserve">2 active · 79% cpu</text>
+<text x="32" y="362" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#6a6e75" xml:space="preserve">├── </text>
+<text x="104.24" y="362" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">1</text>
+<text x="140.36" y="362" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#dee3ea" xml:space="preserve">logs</text>
+<text x="266.78" y="362" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">shell</text>
+<text x="483.5" y="362" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#98c379" xml:space="preserve">● running</text>
+<text x="32" y="402" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#6a6e75" xml:space="preserve">└── </text>
+<text x="104.24" y="402" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">2</text>
+<text x="140.36" y="402" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#dee3ea" xml:space="preserve">etl</text>
+<text x="266.78" y="402" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">grok</text>
+<text x="483.5" y="402" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#98c379" xml:space="preserve">● running</text>
+<text x="32" y="466" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#56b6c2" xml:space="preserve">[3]</text>
+<text x="104.24" y="466" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#dee3ea" xml:space="preserve">~/git/demo-web</text>
+<text x="375.14" y="466" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="26" fill="#9da2a8" xml:space="preserve">2 active</text>
+<text x="32" y="508" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#6a6e75" xml:space="preserve">├── </text>
+<text x="104.24" y="508" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">1</text>
+<text x="140.36" y="508" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#dee3ea" xml:space="preserve">tests</text>
+<text x="266.78" y="508" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">codex/zodex</text>
+<text x="483.5" y="508" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">○ idle</text>
+<text x="32" y="548" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#6a6e75" xml:space="preserve">└── </text>
+<text x="104.24" y="548" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">2</text>
+<text x="140.36" y="548" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" font-weight="bold" fill="#dee3ea" xml:space="preserve">ui</text>
+<text x="266.78" y="548" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#9da2a8" xml:space="preserve">opencode</text>
+<text x="483.5" y="548" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="30" fill="#98c379" xml:space="preserve">● running</text>
+</svg>

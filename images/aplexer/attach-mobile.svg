@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="280" viewBox="0 0 600 280" role="img" aria-label="terminal">
+<rect x="1" y="1" width="598" height="278" rx="16" fill="#0c1016" stroke="#303642" stroke-width="2"/>
+<text x="32" y="68" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="28" fill="#e5c07b" xml:space="preserve">~/git/demo-api </text>
+<text x="284.84" y="68" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="28" fill="#c678dd" xml:space="preserve">[main]</text>
+<text x="32" y="108" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="28" fill="#dcdcdc" xml:space="preserve">❯</text>
+<rect x="22" y="168" width="556" height="86" rx="4" fill="#dee3ea"/>
+<text x="32" y="200" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="26" fill="#0c1016" xml:space="preserve">[attached to main]</text>
+<text x="32" y="236" font-family="JetBrains Mono, DejaVu Sans Mono, Noto Sans Mono, Menlo, Consolas, monospace" font-size="26" fill="#0c1016" xml:space="preserve">[Ctrl-b ? help · Ctrl-b d detach]</text>
+</svg>

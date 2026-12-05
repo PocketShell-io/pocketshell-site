@@ -20,8 +20,16 @@ og_image: /images/aplexer/og-cover.png
       <a class="button" href="https://pypi.org/project/aplexer/">PyPI ↗</a>
     </div>
     <figure class="ax-shot ax-shot-hero">
-      <div class="ax-frame"><img src="/images/aplexer/list.svg" width="1862" height="680" alt="Terminal output of a list: sessions grouped by workspace, with each session's engine, state, age and live process and CPU usage" /></div>
-      <figcaption>The list view from the aplexer README: sessions grouped by workspace, with engine, state, age and live process and CPU usage.</figcaption>
+      <div class="ax-frame">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/images/aplexer/list-mobile.svg" width="680" height="580" />
+          <img src="/images/aplexer/list.svg" width="1862" height="680" alt="Terminal output of a list: three workspaces (demo-api, demo-pipeline, demo-web) with each session's tag, engine, state (running, waiting, idle), age, process count and CPU usage" />
+        </picture>
+      </div>
+      <figcaption>
+        <span>The list view from the aplexer README: sessions grouped by workspace, with engine, state, age and live process and CPU usage (compact excerpt on narrow screens).</span>
+        <a class="ax-shot-full" href="/images/aplexer/list.svg" target="_blank" rel="noopener">Full size screenshot ↗</a>
+      </figcaption>
     </figure>
   </div>
 </section>
@@ -60,8 +68,16 @@ a -
 a - codex review</code></pre>
     </div>
     <figure class="ax-shot">
-      <div class="ax-frame"><img src="/images/aplexer/live-list.png" width="1838" height="480" alt="Screen capture of a shell session running the list command, with aplexer's status bar at the bottom" loading="lazy" /></div>
-      <figcaption>A real capture from aplexer 0.1.26 (<code>a capture --screen --svg</code>): the list command inside a session, with the status bar showing the session tag, state, engine and sibling sessions.</figcaption>
+      <div class="ax-frame">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/images/aplexer/live-list-mobile.png" width="740" height="426" />
+          <img src="/images/aplexer/live-list.png" width="1838" height="480" alt="Screen capture of a shell session running the list command in /tmp/demo-api with review and build sessions running, and aplexer's status bar at the bottom" loading="lazy" />
+        </picture>
+      </div>
+      <figcaption>
+        <span>A real capture from aplexer 0.1.26 (<code>a capture --screen --svg</code>): the list command inside a session, with the status bar showing the session tag, state, engine and sibling sessions.</span>
+        <a class="ax-shot-full" href="/images/aplexer/live-list.png" target="_blank" rel="noopener">Full size screenshot ↗</a>
+      </figcaption>
     </figure>
   </div>
 </section>
@@ -69,8 +85,16 @@ a - codex review</code></pre>
 <section class="ax-section">
   <div class="container ax-split ax-split-flip">
     <figure class="ax-shot">
-      <div class="ax-frame"><img src="/images/aplexer/attach.svg" width="1016" height="440" alt="Attached to a session: the shell prompt with the session tag indicator and aplexer's status bar with detach and help hints" loading="lazy" /></div>
-      <figcaption>Attached to a session, from the README. aplexer draws its status bar with detach and help hints.</figcaption>
+      <div class="ax-frame">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/images/aplexer/attach-mobile.svg" width="600" height="280" />
+          <img src="/images/aplexer/attach.svg" width="1016" height="440" alt="Attached to the main session in ~/git/demo-api: shell prompt and aplexer's status bar with Ctrl-b ? help and Ctrl-b d detach hints" loading="lazy" />
+        </picture>
+      </div>
+      <figcaption>
+        <span>Attached to a session, from the README. aplexer draws its status bar with detach and help hints.</span>
+        <a class="ax-shot-full" href="/images/aplexer/attach.svg" target="_blank" rel="noopener">Full size screenshot ↗</a>
+      </figcaption>
     </figure>
     <div>
       <h2>Know what each agent is doing.</h2>
