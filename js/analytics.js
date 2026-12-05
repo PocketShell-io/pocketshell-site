@@ -13,7 +13,9 @@
   banner.innerHTML = '<p>May we use Google Analytics cookies to understand visits to this website? Analytics is optional. <a href="/privacy/#website-analytics">Privacy details</a></p><div class="analytics-actions"><button type="button" data-choice="granted">Accept analytics</button><button type="button" data-choice="denied">Reject analytics</button></div>';
   banner.hidden = preference === 'granted' || preference === 'denied';
   if (document.body.classList.contains('comparison')) {
-    document.body.prepend(banner);
+    // In flow right after the skip link so skip stays the first Tab stop and nothing is overlaid.
+    const skip = document.body.querySelector('.skip-link');
+    if (skip) skip.after(banner); else document.body.prepend(banner);
   } else {
     document.body.append(banner);
   }

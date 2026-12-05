@@ -247,8 +247,11 @@ main {
   line-height: 1.6;
   padding: 16px;
   max-width: 520px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  position: static;
+  margin: 12px 16px;
+  box-shadow: none;
 }
+.comparison .analytics-choice[hidden] { display: none; }
 .comparison .analytics-choice p { margin: 0 0 12px; }
 .comparison .analytics-choice a {
   color: var(--accent);
