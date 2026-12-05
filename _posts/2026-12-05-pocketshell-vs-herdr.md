@@ -69,3 +69,5 @@ My short version:
 - Both already: one runtime per agent, and reach the other from a shell session.
 
 Both leave the agents on your own machines. I'd choose by device: where will I be when an agent needs me, and does the tool have an app there?
+
+Sources: [herdr](https://github.com/herdrdev/herdr), [herdr.dev](https://herdr.dev/) and the PocketShell [Android releases](https://github.com/PocketShell-io/pocketshell/releases/latest).

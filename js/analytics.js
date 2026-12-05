@@ -12,7 +12,11 @@
   banner.setAttribute('aria-label', 'Analytics preferences');
   banner.innerHTML = '<p>May we use Google Analytics cookies to understand visits to this website? Analytics is optional. <a href="/privacy/#website-analytics">Privacy details</a></p><div class="analytics-actions"><button type="button" data-choice="granted">Accept analytics</button><button type="button" data-choice="denied">Reject analytics</button></div>';
   banner.hidden = preference === 'granted' || preference === 'denied';
-  document.body.append(banner);
+  if (document.body.classList.contains('comparison')) {
+    document.body.prepend(banner);
+  } else {
+    document.body.append(banner);
+  }
 
   function startAnalytics() {
     if (enabled || !['pocketshell.io', 'www.pocketshell.io'].includes(location.hostname)) return;

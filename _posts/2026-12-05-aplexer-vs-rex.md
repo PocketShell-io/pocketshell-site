@@ -43,16 +43,30 @@ Phone access with aplexer is SSH plus attach, or a browser terminal like [Pocket
 
 ## Side by side
 
-| question | Rex by Superlogical | aplexer v0.1.26 |
-|---|---|---|
-| what you install | Rex server on your machines plus clients | `a` plus workers from PyPI or releases |
-| primary clients | phone first Ghostty clients, desktop Rune | any terminal over SSH, browser via PocketShell |
-| grouping | hosts, sessions, tabs, panes | workspace plus tag plus engine |
-| what runs inside | per pane icon plus blue dot for working or waiting | live process plus working, waiting, idle |
-| scripted control | attach focused, client explicitly avoids changing servers | `send`, `capture`, `transcript`, `--json`, Python client |
-| agent awareness | tab titles and activity marks | engine labels, hooks, inboxes, transcripts |
-| isolation | server holds sessions, detach never stops them | one worker per session, optional cgroup caps on Linux |
-| source model | commercial product with independent clients | Apache 2.0 CLI and runtime |
+- **what you install**
+  - **Rex by Superlogical:** Rex server on your machines plus clients
+  - **aplexer v0.1.26:** `a` plus workers from PyPI or releases
+- **primary clients**
+  - **Rex by Superlogical:** phone first Ghostty clients, desktop Rune
+  - **aplexer v0.1.26:** any terminal over SSH, browser via PocketShell
+- **grouping**
+  - **Rex by Superlogical:** hosts, sessions, tabs, panes
+  - **aplexer v0.1.26:** workspace plus tag plus engine
+- **what runs inside**
+  - **Rex by Superlogical:** per pane icon plus blue dot for working or waiting
+  - **aplexer v0.1.26:** live process plus working, waiting, idle
+- **scripted control**
+  - **Rex by Superlogical:** attach focused, client explicitly avoids changing servers
+  - **aplexer v0.1.26:** `send`, `capture`, `transcript`, `--json`, Python client
+- **agent awareness**
+  - **Rex by Superlogical:** tab titles and activity marks
+  - **aplexer v0.1.26:** engine labels, hooks, inboxes, transcripts
+- **isolation**
+  - **Rex by Superlogical:** server holds sessions, detach never stops them
+  - **aplexer v0.1.26:** one worker per session, optional cgroup caps on Linux
+- **source model**
+  - **Rex by Superlogical:** commercial product with independent clients
+  - **aplexer v0.1.26:** Apache 2.0 CLI and runtime
 
 Sources: [rex.app](https://rex.app/), [superlogical.com/rex](https://www.superlogical.com/rex), the RexPocket and Rex Rune READMEs quoted above, and the [aplexer README](https://github.com/PocketShell-io/aplexer).
 
@@ -64,9 +78,3 @@ Pick aplexer when scripting is the point. If you want `a list --json` in cron, `
 
 One test settles it. Start the same agent task twice, once in Rex and once with `a start --workspace "$PWD" --tag trial`. Revisit both from your phone on a bad network. Keep the one where you found the waiting prompt faster. For me that is usually the list with states, but your hands may vote for the tab grid.
 
-## Keep reading
-
-- [aplexer vs tmux: agent sessions vs terminals](/blog/aplexer-vs-tmux/)
-- [aplexer vs amux: which agent multiplexer fits](/blog/aplexer-vs-amux/)
-- [aplexer vs herdr: CLI sessions vs agent desktop](/blog/aplexer-vs-herdr/)
-- [aplexer: an agent multiplexer for AI coding agents](/blog/aplexer-agent-multiplexer/)

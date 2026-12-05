@@ -67,16 +67,30 @@ Isolation is per session: own worker process, own socket and PTY, own history li
 
 ## Side by side
 
-| question | GNU Screen 5.0.3 | aplexer v0.1.26 |
-|---|---|---|
-| detach and reattach | yes, `screen -r` | yes, `a attach` |
-| available on old boxes | often preinstalled | needs install from PyPI or releases |
-| session naming | number plus manual title | workspace plus tag plus engine |
-| what runs inside | unknown until attach | live detection in `a list` |
-| who needs me | attach and look | working, waiting, idle |
-| memory isolation | none | per session cgroup caps on Linux |
-| scripted peek | hard | `capture`, `transcript`, `--json` |
-| agent messaging | no | workspace inboxes |
+- **detach and reattach**
+  - **GNU Screen 5.0.3:** yes, `screen -r`
+  - **aplexer v0.1.26:** yes, `a attach`
+- **available on old boxes**
+  - **GNU Screen 5.0.3:** often preinstalled
+  - **aplexer v0.1.26:** needs install from PyPI or releases
+- **session naming**
+  - **GNU Screen 5.0.3:** number plus manual title
+  - **aplexer v0.1.26:** workspace plus tag plus engine
+- **what runs inside**
+  - **GNU Screen 5.0.3:** unknown until attach
+  - **aplexer v0.1.26:** live detection in `a list`
+- **who needs me**
+  - **GNU Screen 5.0.3:** attach and look
+  - **aplexer v0.1.26:** working, waiting, idle
+- **memory isolation**
+  - **GNU Screen 5.0.3:** none
+  - **aplexer v0.1.26:** per session cgroup caps on Linux
+- **scripted peek**
+  - **GNU Screen 5.0.3:** hard
+  - **aplexer v0.1.26:** `capture`, `transcript`, `--json`
+- **agent messaging**
+  - **GNU Screen 5.0.3:** no
+  - **aplexer v0.1.26:** workspace inboxes
 
 Sources: the [Screen project page](https://www.gnu.org/software/screen/), the ftp listing for screen-5.0.3, and the [aplexer README](https://github.com/PocketShell-io/aplexer) with its [releases](https://github.com/PocketShell-io/aplexer/releases).
 
@@ -88,9 +102,3 @@ Pick aplexer when the sessions hold coding agents you revisit for days. If you w
 
 A common mix: Screen or tmux for one off shell fixes, aplexer for the agent fleet. That is also how I use [PocketShell](https://pocketshell.io/) from a browser tab. The hosts stay mine, the sessions stay addressable, and the phone only shows me who needs me.
 
-## Keep reading
-
-- [aplexer vs tmux: agent sessions vs terminals](/blog/aplexer-vs-tmux/)
-- [aplexer vs amux: which agent multiplexer fits](/blog/aplexer-vs-amux/)
-- [aplexer: an agent multiplexer for AI coding agents](/blog/aplexer-agent-multiplexer/)
-- [Stop losing work when SSH drops: tmux sessions that survive anything](/blog/tmux-persistent-ssh-sessions/)

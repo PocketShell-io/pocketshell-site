@@ -84,3 +84,5 @@ Here's how I'd choose:
 - iPhone or iPad: PocketShell has no iOS app. Use tmux with an iOS SSH client, see [SSH from an iPad or iPhone](/blog/ssh-from-ipad-iphone/).
 
 I decide by where I'll be when I need the session. At the laptop, tmux is fine. On the couch with my phone, I open PocketShell.
+
+Sources: [tmux](https://github.com/tmux/tmux) and the PocketShell [Android](https://github.com/PocketShell-io/pocketshell/releases/latest) and [desktop](https://github.com/PocketShell-io/pocketshell-desktop/releases/latest) release pages.

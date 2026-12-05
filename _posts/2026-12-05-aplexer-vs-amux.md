@@ -167,10 +167,3 @@ Want the thinnest durable layer you can script? That is where aplexer shines. No
 
 When in doubt, match the surface to the job. Dashboard and schedules point to mixpeek/amux. Encrypted cross-device chat and iPhone approvals point to amuxhq/amux. Worktrees and merge point to andyrewlee/amux. Pane API and events point to weill-labs/amux. Per-directory tmux switching points to xiaoxiunique/amux. Addressable CLI sessions with states and transcripts point to aplexer.
 
-## Keep reading
-
-- [aplexer vs tmux: agent sessions vs terminals](/blog/aplexer-vs-tmux/)
-- [aplexer vs GNU Screen: agents vs classic detach](/blog/aplexer-vs-gnu-screen/)
-- [aplexer vs herdr: CLI sessions vs agent desktop](/blog/aplexer-vs-herdr/)
-- [aplexer vs Rex: open CLI vs terminal multiplexer](/blog/aplexer-vs-rex/)
-- [aplexer: an agent multiplexer for AI coding agents](/blog/aplexer-agent-multiplexer/)

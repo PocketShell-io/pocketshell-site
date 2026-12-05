@@ -67,3 +67,5 @@ Here's how I'd choose:
 - A mix of devices: run both on one server, with each agent in one of them.
 
 Both keep the work on your machines. I'd list the devices I actually carry and pick the tool that has an app on each.
+
+Sources: [Rex](https://www.superlogical.com/rex) and [PocketShell-io on GitHub](https://github.com/PocketShell-io).

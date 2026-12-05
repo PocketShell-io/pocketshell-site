@@ -90,17 +90,33 @@ Multi device attach follows a simple rule. The session runs at the size every at
 
 ## Side by side
 
-| question | tmux 3.8 | aplexer v0.1.26 |
-|---|---|---|
-| survives disconnect | yes, reattach later | yes, worker keeps running |
-| how sessions are named | name you typed | workspace plus tag plus engine |
-| what is running inside | unknown until you attach | live process detection in `a list` |
-| which session needs me | attach and look | working, waiting, idle states |
-| one agent eats memory | whole server at risk | per session cgroup cap on Linux |
-| scripted control | `send-keys`, control mode | `send`, `capture`, `--json`, Python client |
-| agent transcript | scrollback only | agent JSONL timeline plus screen capture |
-| agent to agent messages | no | durable inboxes per workspace |
-| multi device size | latest typer wins by default | smallest common size, no resize on keystroke |
+- **survives disconnect**
+  - **tmux 3.8:** yes, reattach later
+  - **aplexer v0.1.26:** yes, worker keeps running
+- **how sessions are named**
+  - **tmux 3.8:** name you typed
+  - **aplexer v0.1.26:** workspace plus tag plus engine
+- **what is running inside**
+  - **tmux 3.8:** unknown until you attach
+  - **aplexer v0.1.26:** live process detection in `a list`
+- **which session needs me**
+  - **tmux 3.8:** attach and look
+  - **aplexer v0.1.26:** working, waiting, idle states
+- **one agent eats memory**
+  - **tmux 3.8:** whole server at risk
+  - **aplexer v0.1.26:** per session cgroup cap on Linux
+- **scripted control**
+  - **tmux 3.8:** `send-keys`, control mode
+  - **aplexer v0.1.26:** `send`, `capture`, `--json`, Python client
+- **agent transcript**
+  - **tmux 3.8:** scrollback only
+  - **aplexer v0.1.26:** agent JSONL timeline plus screen capture
+- **agent to agent messages**
+  - **tmux 3.8:** no
+  - **aplexer v0.1.26:** durable inboxes per workspace
+- **multi device size**
+  - **tmux 3.8:** latest typer wins by default
+  - **aplexer v0.1.26:** smallest common size, no resize on keystroke
 
 Sources I used: the [tmux README](https://github.com/tmux/tmux) and [tmux wiki](https://github.com/tmux/tmux/wiki), the CHANGES entry for 3.8, and the [aplexer README](https://github.com/PocketShell-io/aplexer) plus its [releases page](https://github.com/PocketShell-io/aplexer/releases).
 
@@ -112,9 +128,3 @@ Pick aplexer when the panes hold AI coding agents. If you run Claude, Codex or G
 
 Many of us end up with both. I keep tmux for `deploy` and `logs`. I keep agents in aplexer where `a list` tells me who waits. That split is also how [PocketShell](https://pocketshell.io/) runs its session layer under the browser terminal.
 
-## Keep reading
-
-- [aplexer: an agent multiplexer for AI coding agents](/blog/aplexer-agent-multiplexer/)
-- [aplexer vs GNU Screen: agents vs classic detach](/blog/aplexer-vs-gnu-screen/)
-- [aplexer vs amux: which agent multiplexer fits](/blog/aplexer-vs-amux/)
-- [Stop losing work when SSH drops: tmux sessions that survive anything](/blog/tmux-persistent-ssh-sessions/)

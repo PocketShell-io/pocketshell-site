@@ -59,18 +59,36 @@ Attach follows smallest common size across devices. Phone down, laptop up, no re
 
 ## Side by side
 
-| question | herdr | aplexer v0.1.26 |
-|---|---|---|
-| main surface | native desktop plus phones, remade by agents | CLI `a` in any terminal |
-| what keeps running | herdr-core server | one worker per session, no daemon |
-| grouping | spaces per repo, tabs per task | workspace dir plus tag plus engine |
-| who needs me | sidebar plus tab badges plus inbox | `a list` states plus phone attach |
-| status protocol | OSC 7501 from agents | hooks plus process detection |
-| remote machines | SSH machines in one sidebar | SSH to the box, then `a list` |
-| customization | layouts, mods, themes as files | TOML profiles plus shortcuts |
-| scripted control | `hc` plus agent driven UI edits | `send`, `capture`, `transcript`, `--json`, Python client |
-| after reboot | panes return with shell, agents do not resume | same: records stay, work does not resume by itself |
-| license | Apache 2.0 | Apache 2.0 |
+- **main surface**
+  - **herdr:** native desktop plus phones, remade by agents
+  - **aplexer v0.1.26:** CLI `a` in any terminal
+- **what keeps running**
+  - **herdr:** herdr-core server
+  - **aplexer v0.1.26:** one worker per session, no daemon
+- **grouping**
+  - **herdr:** spaces per repo, tabs per task
+  - **aplexer v0.1.26:** workspace dir plus tag plus engine
+- **who needs me**
+  - **herdr:** sidebar plus tab badges plus inbox
+  - **aplexer v0.1.26:** `a list` states plus phone attach
+- **status protocol**
+  - **herdr:** OSC 7501 from agents
+  - **aplexer v0.1.26:** hooks plus process detection
+- **remote machines**
+  - **herdr:** SSH machines in one sidebar
+  - **aplexer v0.1.26:** SSH to the box, then `a list`
+- **customization**
+  - **herdr:** layouts, mods, themes as files
+  - **aplexer v0.1.26:** TOML profiles plus shortcuts
+- **scripted control**
+  - **herdr:** `hc` plus agent driven UI edits
+  - **aplexer v0.1.26:** `send`, `capture`, `transcript`, `--json`, Python client
+- **after reboot**
+  - **herdr:** panes return with shell, agents do not resume
+  - **aplexer v0.1.26:** same: records stay, work does not resume by itself
+- **license**
+  - **herdr:** Apache 2.0
+  - **aplexer v0.1.26:** Apache 2.0
 
 ## Decision guidance
 
@@ -82,9 +100,3 @@ They can overlap in one setup. I have seen teams run agents in aplexer on server
 
 Try both with one repo. Start an agent in herdr and one with `a start --workspace "$PWD" --tag trial`. Check each from your phone. The one you actually reopen after a week is your answer.
 
-## Keep reading
-
-- [aplexer vs tmux: agent sessions vs terminals](/blog/aplexer-vs-tmux/)
-- [aplexer vs amux: which agent multiplexer fits](/blog/aplexer-vs-amux/)
-- [aplexer vs Rex: open CLI vs terminal multiplexer](/blog/aplexer-vs-rex/)
-- [aplexer: an agent multiplexer for AI coding agents](/blog/aplexer-agent-multiplexer/)
