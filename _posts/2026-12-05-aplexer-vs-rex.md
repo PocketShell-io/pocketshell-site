@@ -76,5 +76,5 @@ Pick Rex when the phone is the point. If you want every host and tab on one scre
 
 Pick aplexer when scripting is the point. If you want `a list --json` in cron, `a send` from another agent, transcripts you can grep, and sessions your existing SSH habits already reach, the CLI layer is thinner. It also fits servers where you would rather pip install than run a separate product server.
 
-One test settles it. Start the same agent task twice, once in Rex and once with `a start --workspace "$PWD" --tag trial`. Revisit both from your phone on a bad network. Keep the one where you found the waiting prompt faster. For me that is usually the list with states, but your hands may vote for the tab grid.
+One test settles it. Start the same agent task twice, once in Rex and once with `a start --workspace "$PWD" --tag trial`. Revisit both from your phone on a bad network. Keep the one where you found the waiting prompt faster. For me that is usually the list with states, but your hands may vote for the tab grid. For a wider look across phones and workstations including plain SSH, Mosh, Herdr and Zellij, see [Rex alternatives](/blog/rex-alternatives/).
 

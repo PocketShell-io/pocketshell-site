@@ -66,6 +66,6 @@ Here's how I'd choose:
 - Windows: both have desktop builds. Rex's Windows client is in alpha for testers who enroll.
 - A mix of devices: run both on one server, with each agent in one of them.
 
-Both keep the work on your machines. I'd list the devices I actually carry and pick the tool that has an app on each.
+Both keep the work on your machines. I'd list the devices I actually carry and pick the tool that has an app on each. If you also want to compare plain SSH with tmux, Mosh, Herdr or Zellij alongside PocketShell, see the broader [Rex alternatives](/blog/rex-alternatives/) guide.
 
 Sources: [Rex](https://www.superlogical.com/rex) and [PocketShell-io on GitHub](https://github.com/PocketShell-io).

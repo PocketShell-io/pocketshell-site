@@ -98,5 +98,5 @@ Pick aplexer when you want sessions in the terminal and nothing else. SSH from a
 
 They can overlap in one setup. I have seen teams run agents in aplexer on servers and steer them from herdr style sidebars or from [PocketShell](https://pocketshell.io/) browser tabs. The rule I use: if the question is which window looks right, choose herdr. If the question is which session address scripts can type, choose aplexer.
 
-Try both with one repo. Start an agent in herdr and one with `a start --workspace "$PWD" --tag trial`. Check each from your phone. The one you actually reopen after a week is your answer.
+Try both with one repo. Start an agent in herdr and one with `a start --workspace "$PWD" --tag trial`. Check each from your phone. The one you actually reopen after a week is your answer. For a broader comparison including Zellij, tmux and Rex, see [herdr alternatives](/blog/herdr-alternatives/).
 
